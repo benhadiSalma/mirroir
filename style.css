@@ -1,0 +1,494 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Quicksand:wght@300;400;500;600;700&display=swap');
+
+:root {
+    /* Palette Soft Girl / Coquette - Nouvelles couleurs pour l'animation */
+    --bg-anim-light: linear-gradient(-45deg, #fff0f3, #ffe8ec, #fceef0, #ebd6da);
+    
+    /* Le reste ne change pas */
+    --glass-bg: rgba(255, 255, 255, 0.65);
+    --glass-border: rgba(255, 255, 255, 0.8);
+    --glass-blur: blur(12px);
+    --accent: #d48c95;
+    --accent-dark: #b06d76;
+    --text-main: #6f4a47;
+    --text-light: #9c7b78;
+    --shadow-soft: 0 8px 32px 0 rgba(212, 140, 149, 0.15);
+    --shadow-hover: 0 12px 40px 0 rgba(212, 140, 149, 0.25);
+    --radius-l: 28px;
+    --radius-m: 20px;
+    --radius-s: 14px;
+}
+
+/* --- BASE --- */
+* { box-sizing: border-box; }
+
+body {
+    /* --- 1. TON FOND DENTELLE --- */
+    background-image: url('asset/imag.png'); 
+    background-color: #ffe4e9; 
+    background-repeat: repeat;
+    background-size: 400px; 
+    background-attachment: fixed; 
+    
+    
+    margin: 0;
+    padding: 20px;
+    font-family: 'Quicksand', sans-serif;
+    color: var(--text-main);
+    
+   
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center; 
+    
+    transition: background 0.5s ease, color 0.5s ease;
+}
+
+/* --- LAYOUT GRILLE (DASHBOARD) --- */
+.dashboard-grid {
+    width: 100%;
+    max-width: 1100px;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    grid-template-areas:
+        "header header"
+        "hero fashion"
+        "hero vibe"
+        "game game";
+    gap: 24px;
+    padding-bottom: 40px;
+}
+
+.topbar { grid-area: header; display: flex; justify-content: space-between; align-items: center; padding: 0 10px; margin-bottom: 10px;}
+.section-manwha { grid-area: hero; }
+.section-fashion { grid-area: fashion; }
+.section-vibe { grid-area: vibe; }
+.section-game { grid-area: game; }
+
+@media (max-width: 850px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "header"
+            "fashion"
+            "hero"
+            "vibe"
+            "game";
+    }
+}
+
+/* --- LE STYLE DES CARTES (GLASSMORPHISM) --- */
+section {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 2px solid var(--glass-border);
+    border-radius: var(--radius-l);
+    padding: 30px;
+    box-shadow: var(--shadow-soft);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+section:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+    border-color: #fff;
+}
+
+/* --- TYPOGRAPHIE --- */
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    background: -webkit-linear-gradient(45deg, var(--accent), var(--accent-dark));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin: 0;
+}
+
+h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--accent-dark);
+    font-size: 1.6rem;
+    margin-top: 0;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+h2::after {
+    content: "";
+    flex: 1;
+    height: 2px;
+    background: linear-gradient(90deg, var(--glass-border), transparent);
+    border-radius: 2px;
+    margin-left: 10px;
+}
+
+/* --- INPUTS & BOUTONS GÉNÉRAUX --- */
+.input-zone { display: flex; gap: 10px; margin-bottom: 20px; }
+
+input {
+    width: 100%;
+    padding: 14px 20px;
+    border: none;
+    border-radius: 50px;
+    background: rgba(255, 255, 255, 0.5);
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 600;
+    color: var(--text-main);
+    box-shadow: inset 0 2px 5px rgba(212,140,149,0.05);
+    transition: all 0.2s;
+}
+
+input:focus {
+    outline: none;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(212, 140, 149, 0.2);
+}
+
+button {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 50px;
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 4px 15px rgba(212, 140, 149, 0.4);
+    white-space: nowrap;
+}
+
+button:hover:not(:disabled) {
+    background: var(--accent-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(212, 140, 149, 0.6);
+}
+
+button:disabled {
+    background: #e0cdd1;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.small-btn {
+    padding: 8px 16px;
+    font-size: 0.85rem;
+    background: rgba(255, 255, 255, 0.5);
+    color: var(--accent);
+    box-shadow: none;
+    border: 1px solid var(--glass-border);
+}
+.small-btn:hover:not(:disabled) {
+    background: #fff;
+    color: var(--accent-dark);
+}
+
+/* --- ZONE SPÉCIFIQUE MANHWA (CORRIGÉE) --- */
+.add-book-zone {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+    align-items: center;
+}
+
+#manhwaName {
+    flex: 1; 
+    min-width: 150px; 
+    margin-bottom: 0;
+}
+
+#manhwaChap {
+    width: 70px !important;
+    flex-shrink: 0; 
+    text-align: center;
+    margin-bottom: 0;
+}
+
+/* Style de la case à cocher */
+.checkbox-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.5);
+    padding: 0 12px;
+    border-radius: 50px;
+    height: 46px; 
+    flex-shrink: 0;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    cursor: pointer;
+}
+
+.checkbox-wrapper input {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    cursor: pointer;
+    box-shadow: none;
+    background: transparent;
+}
+
+.checkbox-wrapper label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--accent-dark);
+    user-select: none;
+}
+
+/* Le bouton "+" rond */
+#btnAddManhwa {
+    padding: 0;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+/* --- MANHWA LIST --- */
+.manhwa-list-wrapper {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding-right: 10px;
+    margin-top: 10px;
+    max-height: 400px;
+}
+
+.manhwa-list-wrapper::-webkit-scrollbar { width: 6px; }
+.manhwa-list-wrapper::-webkit-scrollbar-track { background: transparent; }
+.manhwa-list-wrapper::-webkit-scrollbar-thumb { background-color: #ebd0d4; border-radius: 20px; }
+
+#manhwaList { list-style: none; padding: 0; margin: 0; }
+
+#manhwaList li {
+    background: rgba(255, 255, 255, 0.6);
+    margin-bottom: 10px;
+    padding: 15px 20px;
+    border-radius: var(--radius-m);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid transparent;
+    transition: all 0.2s;
+}
+
+#manhwaList li:hover {
+    background: #fff;
+    border-color: #ebd0d4;
+    transform: scale(1.01);
+}
+
+/* --- RESULTAT BOXES (FASHION & VIBE) --- */
+.resultat-box {
+    background: rgba(255, 240, 243, 0.6);
+    border-radius: var(--radius-m);
+    padding: 20px;
+    margin-top: 20px;
+    border: 1px dashed var(--accent);
+    color: var(--text-main);
+    line-height: 1.6;
+}
+
+.vibe-box {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.3rem;
+    min-height: 150px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle, #fff 0%, rgba(255,255,255,0) 70%);
+    border: none;
+    position: relative;
+}
+
+.vibe-box::before {
+    content: "“";
+    position: absolute;
+    top: -10px;
+    left: 20px;
+    font-size: 6rem;
+    color: rgba(212, 140, 149, 0.1);
+    font-family: serif;
+}
+
+/* --- GAME SECTION & ANIMATIONS --- */
+.section-game {
+    background: linear-gradient(to right, #fff0f3, #fff);
+}
+
+#game-container {
+    height: 160px;
+    background: #fff;
+    border-radius: var(--radius-m);
+    position: relative;
+    overflow: hidden;
+    border: 2px solid #fceef0;
+    cursor: pointer;
+}
+
+#ground {
+    height: 10px;
+    background: var(--accent);
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+}
+
+/* Le Personnage */
+#character {
+    position: absolute;
+    left: 20px;
+    bottom: 10px;
+    font-size: 36px;
+    user-select: none;
+    z-index: 2;
+}
+
+#character.jump { animation: jump 600ms ease; }
+
+@keyframes jump {
+    0% { bottom: 10px; transform: translateY(0); }
+    30% { bottom: 100px; transform: translateY(-5px) rotate(-10deg); }
+    50% { bottom: 110px; transform: rotate(0deg); }
+    70% { bottom: 100px; transform: rotate(5deg); }
+    100% { bottom: 10px; transform: translateY(0) rotate(0); }
+}
+
+/* L'Obstacle */
+#obstacle {
+    position: absolute;
+    right: -50px;
+    bottom: 10px;
+    font-size: 30px;
+    user-select: none;
+    z-index: 2;
+}
+
+@keyframes obstacleMove {
+    from { right: -50px; }
+    to { right: 105%; }
+}
+
+/* Overlay Game Over */
+#game-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--accent-dark);
+    z-index: 10;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+}
+
+#game-overlay.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Particules et Effets */
+#particles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.particle {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: sparkle 0.6s ease-out forwards;
+}
+
+@keyframes sparkle {
+    0% { transform: scale(1); opacity: 1; }
+    100% { transform: translate(var(--tx, 20px), var(--ty, -20px)) scale(0); opacity: 0; }
+}
+
+/* Secousse quand on perd */
+.shake {
+    animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both;
+}
+
+@keyframes shake {
+    10%, 90% { transform: translate3d(-1px, 0, 0); }
+    20%, 80% { transform: translate3d(2px, 0, 0); }
+    30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+    40%, 60% { transform: translate3d(4px, 0, 0); }
+}
+
+/* Score */
+.score-line {
+    text-align: center;
+    background: #fff;
+    padding: 8px 20px;
+    border-radius: 50px;
+    display: inline-block;
+    margin: 15px auto 0;
+    font-size: 0.9rem;
+    box-shadow: var(--shadow-soft);
+    color: var(--accent-dark);
+}
+
+
+
+/* --- DARK MODE (CHOCOLAT CHAUD VIBE) --- */
+body.dark {
+    /* 1. FOND DARK + IMAGE --- */
+    --bg-anim-dark: linear-gradient(-45deg, #2c1e1a, #3a2820, #4a3b3b, #24170f);
+    
+    background-image: url('asset/image.png'), var(--bg-anim-dark); 
+    background-color: #674e48;
+    background-size: 400px, 400% 400%; 
+    background-repeat: repeat, no-repeat;
+    background-attachment: fixed;
+    background-blend-mode: overlay; /* Fusion jolie */
+
+    /* 2. COULEURS DES CARTES ET TEXTES */
+    --glass-bg: rgba(40, 28, 24, 0.65);
+    --glass-border: rgba(255, 235, 210, 0.1);
+    
+    
+    --accent: #c4a484; /* Latte */
+    --accent-dark: #a68b6c;
+    --text-main: #eee5dc;
+    --text-light: #d4c5b5;
+    
+    --shadow-soft: 0 8px 32px 0 rgba(0,0,0, 0.3);
+}
+
+/* Ajustements éléments en Dark Mode */
+body.dark input { background: rgba(0,0,0,0.3); color: #fff; }
+body.dark input:focus { background: rgba(0,0,0,0.5); }
+body.dark #manhwaList li { background: rgba(255,255,255,0.05); color: #ddd; }
+body.dark #manhwaList li:hover { background: rgba(255,255,255,0.1); }
+body.dark .resultat-box { background: rgba(0,0,0,0.2); border-color: var(--accent); color: #ddd; }
+body.dark .vibe-box { background: none; }
+body.dark .small-btn { border-color: rgba(255,255,255,0.2); color: var(--accent); }
+body.dark .small-btn:hover { background: rgba(255,255,255,0.1); }
+body.dark .checkbox-wrapper { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.1); }
+body.dark .checkbox-wrapper label { color: #000000; }
+body.dark #game-container { background: #2c1e1a; border-color: #3e2b25; }
+body.dark #game-overlay { background: rgba(40, 28, 24, 0.9); color: var(--accent); }

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hulmy</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="dashboard-grid">
+
+        <header class="topbar">
+            <h1>Hulmy ✨</h1>
+            <button id="btnThemeToggle" class="small-btn">🌙 Mode Sombre</button>
+        </header>
+
+        <section class="section-manwha">
+            <div class="header-split">
+                <h2>📚 Bibliothèque</h2>
+            </div>
+
+            <div class="add-book-zone">
+                <input type="text" id="manhwaName" placeholder="Titre du Manhwa...">
+
+                <input type="number" id="manhwaChap" placeholder="Ch." style="width: 60px;">
+
+                <div class="checkbox-wrapper">
+                    <input type="checkbox" id="manhwaFini">
+                    <label for="manhwaFini" style="font-size:0.8rem; cursor:pointer;">Fini ?</label>
+                </div>
+
+                <button id="btnAddManhwa">+</button>
+            </div>
+
+            <div class="manhwa-list-wrapper">
+                <ul id="manhwaList">
+                </ul>
+            </div>
+        </section>
+
+        <section class="section-fashion">
+            <h2>🎀 Fashion Advisor</h2>
+            <p style="font-size: 0.9rem; margin-bottom: 15px; opacity: 0.8;">Quel temps fait-il dehors ?</p>
+
+            <div class="input-zone">
+                <input type="number" id="tempInput" placeholder="Température (°C)">
+                <button id="btnFashion">Go !</button>
+            </div>
+
+            <div id="resultatOutfit" class="resultat-box">
+                Dis-moi la température, je te dirai qui tu es... 💅
+            </div>
+        </section>
+
+        <section class="section-vibe">
+            <h2>✨ Daily Mantra</h2>
+            <div id="vibeDisplay" class="vibe-box">
+                Chargement en cours ma go ...
+            </div>
+            <button id="btnVibe" style="margin-top: 15px; width: 100%;">Un peu de peps 🎲</button>
+        </section>
+
+        <section class="section-game">
+            <h2>👠 Runway Run</h2>
+
+            <div id="game-container">
+                <div id="ground"></div>
+                <div id="particles"></div>
+                <div id="character">👠</div>
+                <div id="obstacle">🥀</div>
+                <div id="game-overlay">Press Start</div>
+            </div>
+
+            <div style="display:flex; justify-content: space-between; align-items: center; margin-top: 15px;">
+                <div class="game-controls">
+                    <button id="btnStart" class="small-btn">Start</button>
+                    <button id="btnPlayPause" class="small-btn" disabled>Pause</button>
+                    <button id="btnRestart" class="small-btn" disabled>Restart</button>
+                </div>
+                <div class="score-line">
+                    Score: <strong id="scoreSpan">0</strong> <span style="opacity:0.5">|</span> Lvl <strong
+                        id="levelSpan">1</strong>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
